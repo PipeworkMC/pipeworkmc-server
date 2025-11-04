@@ -4,19 +4,32 @@ version = "0.1.0"
 edition = "2024"
 
 [features]
-default = [ "mojauth" ]
-mojauth = [ "dep:surf" ]
+debugging = [
+    "detailed_trace",
+    "hotpatching"
+]
+detailed_trace = [
+    "bevy_ecs/detailed_trace"
+]
+hotpatching = [
+    "bevy_app/hotpatching",
+    "bevy_ecs/hotpatching"
+]
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+[profile.release]
+codegen-units = 1
+lto           = "thin"
 
 [lints.rust]
 unused_parens = "allow"
-missing_docs  = "deny"
+# missing_docs  = "deny" # TODO
 [lints.clippy]
-double_parens   = "allow"
 type_complexity = "allow"
 
-
-[dependencies.pipeworkmc-codec]
-path = "../pipeworkmc-codec"
 
 [dependencies.pipeworkmc-data]
 path     = "../pipeworkmc-data"
@@ -28,48 +41,24 @@ path = "../pipeworkmc-packet"
 # ECS
 
 [dependencies.bevy_app]
-version = "0.17"
+version          = "0.17"
+default-features = false
+features         = [ "std" ]
 
 [dependencies.bevy_callback]
 git    = "https://github.com/Totobird-Creations/bevy_callback"
 branch = "main"
 
 [dependencies.bevy_ecs]
-version  = "0.17"
-features = [ "multi_threaded" ]
-
-[dependencies.bevy_eqchanged]
-git    = "https://github.com/Totobird-Creations/bevy_eqchanged"
-branch = "main"
-
-[dependencies.bevy_parmessagewriter]
-git    = "https://github.com/Totobird-Creations/bevy_parmessagewriter"
-branch = "main"
+version          = "0.17"
+default-features = false
+features         = [ "std", "multi_threaded" ]
 
 [dependencies.bevy_tasks]
-version = "0.17"
+default-features = false
+version          = "0.17"
 
-[dependencies.bevy_time]
-version = "0.17"
+# Async
 
-# Encryption & Serialisation
-
-[dependencies.hex]
-version = "0.4"
-
-[dependencies.openssl]
-version = "0.10"
-
-# Values
-
-[dependencies.ethnum]
-version = "1.5"
-
-[dependencies.rand]
-version = "0.9"
-
-# Communication
-
-[dependencies.surf]
-version  = "2.3"
-optional = true
+[dependencies.smol]
+version = "2.0"
